@@ -43,9 +43,9 @@ Always present the guided workflow, questions, and prompts in clear, natural **H
     - **9:16 (Vertical / Portrait)** — YouTube Shorts aur Instagram Reels ke liye best
   - Ruk jayein aur user ke aspect ratio choice ka intezaar karein.
 
-- **Step 0D — Hindi Vox-Style Script Creation**
+- **Step 0D — Hindi Infographic Script Creation**
   - Chune gaye **topic**, **duration** (~135–155 Hindi words per minute), aur **aspect ratio** ke hisab se ek sharp, high-retention **high-retention Hindi documentary script** likhein.
-  - **Language & Tone:** Natural, conversational Hindi (Devanagari script mein taaki TTS aur Whisper alignment bilkul accurate ho) — aam bolchal ke English words (jaise "design", "pressure", "system", "budget", "data") ko naturally Hindi flow mein use karein (bilkul top Hindi Vox-style explainers ki tarah, bina bhaari ya robotic shuddh Hindi ke).
+  - **Language & Tone:** Natural, conversational Hindi (Devanagari script mein taaki TTS aur Whisper alignment bilkul accurate ho) — aam bolchal ke English words (jaise "design", "pressure", "system", "budget", "data") ko naturally Hindi flow mein use karein (bilkul top Hindi explainer videos ki tarah, bina bhaari ya robotic shuddh Hindi ke).
   - **Infographic Explainer Narrative Structure:** Hook paradox (pehle 3–5 second mein curiosity) -> date aur place ke saath context -> core tension ya mystery -> asli scientific/historical/economic reason ka reveal -> usse kya badla -> ek sharp, yaadgar closing line.
   - Poori ready-to-record script user ko clearly present karein.
 
@@ -70,12 +70,12 @@ Follow `tools/STANDARDS.md` ("Voice and timing") -> `voice.mp3` + `work/words.js
 
 ## 3. Study the Example Kit
 The kit includes a complete 60 s example (`src/window/`):
-- `src/window/ui.tsx`: `PaperBG`, `PaperOverlay`, `Defs` (`#cut`, `#cutx`, `#tex`, `#shadow`), `CutOut` (+ `tape`), `Tape`, `Grid`, `GridFull`, `Hi`, `Slam`, `Tag`, `Draw`, `loopPath`, `Arrow`, `Scene`, `ramp`, `pop`, `useT(s)`, `LookCtx` (`rich: true`, `wide: true` for 16:9). Includes `OSWALD` (with `Noto Sans Devanagari` fallback) and `SERIF` (with `Noto Serif Devanagari` fallback) so both Devanagari Hindi and Latin/numbers look crisp and authentic Vox-style.
+- `src/window/ui.tsx`: `PaperBG`, `PaperOverlay`, `Defs` (`#cut`, `#cutx`, `#tex`, `#shadow`), `CutOut` (+ `tape`), `Tape`, `Grid`, `GridFull`, `Hi`, `Slam`, `Tag`, `Draw`, `loopPath`, `Arrow`, `Scene`, `ramp`, `pop`, `useT(s)`, `LookCtx (clean infographic theme; `wide: true` for 16:9). Includes `OSWALD` (with `Noto Sans Devanagari` fallback) and `SERIF` (with `Noto Serif Devanagari` fallback) so both Devanagari Hindi and Latin/numbers look crisp and clean infographic.
 - `src/window/scenes.tsx`: scenes timed to exact seconds from `words.json`.
 - `src/window/art.tsx` & `src/window/map.ts`: custom SVG drawings and d3-geo maps.
 - `src/window/WindowShort.tsx` & `src/window/wide.tsx`: 9:16 and 16:9 layouts + thumbnails.
 
-## 4. Build the New Video (Vox Style + Hindi Audience)
+## 4. Build the New Video (Green Infographic Style + Hindi Audience)
 1. Copy `src/window` to `src/<slug>` (keep `ui.tsx` as is, using local fonts if needed). Rewrite `scenes.tsx` (one scene per sentence or idea, 2–9 s each), `art.tsx` (original SVG drawings), the `SCENES` table, `DURATION` (= voice length rounded up), and two curiosity thumbnails. Register the composition and stills in `src/Root.tsx`. Use the clean infographic primitives in `ui.tsx`; keep texture/grain disabled. Build the same design system consistently in both 9:16 and 16:9.
 2. **Infographic Visual Grammar:** Every sentence gets a distinct visual idea: a flat vector illustration, animated icon, number counter, bar/line chart, timeline, map with a green location highlight, comparison cards, process flow, percentage/rupee data panel, or a before/after infographic.
 3. **On-Screen Headlines & Labels:** Keep headlines punchy and short (2–6 words) in crisp Devanagari Hindi or clean Hinglish. Use large bold numbers, rupee values, percentages and dates as visual anchors. Prefer aligned sans-serif typography, rounded labels, green emphasis and strong black-on-off-white contrast. For Devanagari, keep line height around 1.15–1.25 so matras never clip.
