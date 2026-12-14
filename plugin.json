@@ -1,0 +1,14 @@
+{
+  "name": "vox-doc-hindi",
+  "displayName": "Vox-Doc Hindi",
+  "version": "1.3.0",
+  "description": "Vox-Doc Hindi: guided Vox-style paper-collage documentary explainer studio tailored for a Hindi audience — with cut-outs, tape, film grain, hand-drawn arrows, slamming headlines, built-in Hindi TTS or custom audio workflow, two thumbnails, and Hindi/Hinglish post text (9:16 or 16:9).",
+  "author": {
+    "name": "Spotlight (Hindi Edition)"
+  },
+  "suggestedPrompts": [
+    "Install this plugin and set up the skill",
+    "Set up the animation studio",
+    "Ek Vox-style Hindi documentary video banao"
+  ]
+}

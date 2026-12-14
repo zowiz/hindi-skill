@@ -1,0 +1,29 @@
+VOX-DOC HINDI - INSTALL & QUICK START GUIDE
+
+Overview:
+Vox-Doc Hindi builds authentic Vox-style paper-collage documentary explainers
+tailored for a Hindi audience — with cut-outs, masking tape, film grain,
+hand-drawn arrows, highlighter swipes, slamming headlines (Oswald + Devanagari),
+mixed soundtrack & SFX, two thumbnails, and copy-ready Hindi/Hinglish post text
+in either 9:16 (vertical) or 16:9 (horizontal).
+
+----------------------------------------------------------------------
+HOW TO USE IN A NEW CHAT (BROWSER / MOBILE / DESKTOP)
+----------------------------------------------------------------------
+1. Attach `Vox-Doc-Hindi.zip` to your chat and ask:
+     Install this plugin and set up the skill
+2. Make sure Internet Access is turned ON in your remote computer settings.
+3. Follow the assistant's step-by-step Hindi/Hinglish prompts:
+   - Attach an existing Hindi voiceover (.mp3 / .wav) to render immediately, OR
+   - Pick/enter a documentary topic, choose your duration and aspect ratio
+     (16:9 or 9:16), get a tailored Hindi script, either attach your own
+     recorded voiceover or generate it right inside the chat using built-in
+     Hindi TTS, and let the assistant render your complete Vox-style video.
+
+----------------------------------------------------------------------
+NOTES
+----------------------------------------------------------------------
+- A 60-second video takes roughly 10-15 minutes to render in a browser
+  sandbox session. Longer durations are not recommended in a browser
+  session because they take much longer and may time out or fail.
+- Keep your device/session active while rendering.
