@@ -1,7 +1,7 @@
 VOX-DOC HINDI - INSTALL & QUICK START GUIDE
 
 Overview:
-Vox-Doc Hindi builds authentic Vox-style paper-collage documentary explainers
+Vox-Doc Hindi builds authentic clean green infographic-style documentary explainers
 tailored for a Hindi audience — with cut-outs, masking tape, film grain,
 hand-drawn arrows, highlighter swipes, slamming headlines (Oswald + Devanagari),
 mixed soundtrack & SFX, two thumbnails, and copy-ready Hindi/Hinglish post text
@@ -18,7 +18,7 @@ HOW TO USE IN A NEW CHAT (BROWSER / MOBILE / DESKTOP)
    - Pick/enter a documentary topic, choose your duration and aspect ratio
      (16:9 or 9:16), get a tailored Hindi script, either attach your own
      recorded voiceover or generate it right inside the chat using built-in
-     Hindi TTS, and let the assistant render your complete Vox-style video.
+     Hindi TTS, and let the assistant render your complete infographic-style video.
 
 ----------------------------------------------------------------------
 NOTES
