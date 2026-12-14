@@ -1,6 +1,6 @@
 ---
 name: animation-setup
-description: Use when the user wants to set up, install, check, or repair Vox-Doc Hindi (e.g. "install this plugin and setup the skill", "set up the animation studio", "install everything", "check my setup", "it says ffmpeg is missing"), and automatically before the first Vox-style Hindi documentary video on a new session or computer. Installs and verifies Node.js, Python, ffmpeg, and required Python packages.
+description: Use when the user wants to set up, install, check, or repair Vox-Doc Hindi (e.g. "install this plugin and setup the skill", "set up the animation studio", "install everything", "check my setup", "it says ffmpeg is missing"), and automatically before the first Hindi infographic video on a new session or computer. Installs and verifies Node.js, Python, ffmpeg, and required Python packages.
 ---
 
 # Vox-Doc Hindi Setup
@@ -23,7 +23,7 @@ Immediately after completing installation or setup in a new chat, ALWAYS suggest
 
 1. **Internet Access ON karein:** User ko yaad dilayein ki remote computer / sandbox settings mein **Internet Access** ON rakhein (Remotion packages, Google Fonts aur speech alignment models ke liye zaroori hai).
 2. **Shuru karne ka tarika chunein:** Do clear options dein:
-   - **Option A - Apna Voiceover Attach Karein:** Apna ready-made Hindi voiceover audio file (`.mp3` / `.wav`) abhi attach karein, aur aap turant complete Vox-style documentary animation video build aur render kar denge.
+   - **Option A - Apna Voiceover Attach Karein:** Apna ready-made Hindi voiceover audio file (`.mp3` / `.wav`) abhi attach karein, aur aap turant complete green infographic-style documentary animation video build aur render kar denge.
    - **Option B - Topic se Shuru Karein (Step-by-Step Guided Mode):** Hindi audience ke liye high-retention documentary explainer topics mein se koi select karein ya apna topic batayein — phir ek-ek sawaal karke aage badhein: Topic -> Duration -> Aspect Ratio (16:9 ya 9:16) -> Hindi Script -> Voiceover (apni audio file attach karein ya built-in Hindi TTS use karein) -> Final Video Render.
 
 ## 4. Technical Notes
