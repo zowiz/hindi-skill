@@ -17,11 +17,11 @@ Every video from this plugin ends the same way unless the user asks for somethin
 ## Captions
 - **9:16 Shorts / Reels:** burn in word-highlight captions only if requested: `python tools/captions.py work/words.json work/captions.ass`, then add `-vf "subtitles=work/captions.ass"` to the final ffmpeg encode (run ffmpeg from the project folder so the relative path works).
 - **16:9 long-form:** no burned captions. Make `out/subtitles_hi.srt` with `python -I tools/srt.py work/words.json out/subtitles_hi.srt` for YouTube's CC upload.
-- **Vox style:** no burned captions in either format. The slamming Vox headlines already carry the key words.
+- **infographic style:** no burned captions in either format. The slamming Vox headlines already carry the key words.
 
 ## Thumbnails: always two
 - Make two curiosity thumbnails, A and B, and recommend one. 1080x1920 for Shorts, 1280x720 (or 1920x1080) for long-form.
-- Background: a Vox-style paper-collage story frame with an expressive cut-out or the mystery object and empty space for text.
+- Background: a infographic style paper-collage story frame with an expressive cut-out or the mystery object and empty space for text.
 - Text: 2-4 huge words in Hindi or punchy Hinglish that open a curiosity gap and don't repeat the title (e.g. `"YEH DAVA / THI?!"` or `"असली वजह / ये थी?!"`). A white line plus a bigger yellow `#FFD21F` line. Keep text in the top quarter on Shorts and everything important above the bottom 20 % (the Shorts UI covers it).
 - Vox-Doc Hindi renders both thumbnails as Remotion `<Still>`s.
 
