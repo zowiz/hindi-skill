@@ -16,9 +16,9 @@ export const SERIF = `${_bask}, ${_devaSerif}, serif`;
 export const SERIF_I = `${_baskI}, ${_devaSerif}, serif`;
 
 export const C = {
-  ink: "#171513", paper: "#F2ECE0", yellow: "#FFD400", red: "#E63946", green: "#2E9E5B",
-  sea: "#B7CFD8", land: "#EFE7D5", italy: "#E6D09C", silver: "#C3C8CD", steel: "#8E979F",
-  dark: "#1D1B19", blue: "#2F5D7C", glass: "#1F2A33",
+  ink: "#171717", paper: "#F5F5F3", yellow: "#20A176", red: "#155B47", green: "#20A176",
+  sea: "#DDEBE5", land: "#E9EFEB", italy: "#CDE5D9", silver: "#E9E9E7", steel: "#8A9690",
+  dark: "#155B47", blue: "#238A69", glass: "#173F34",
 };
 
 /* ---------- look: narrator time map + texture level ----------
@@ -49,59 +49,15 @@ export const ramp = (t: number, a: number, b: number, ease: (n: number) => numbe
 export const pop = (t: number, a: number, damping = 11, stiffness = 170) =>
   t < a ? 0 : spring({ frame: (t - a) * FPS, fps: FPS, config: { damping, stiffness, mass: 0.8 } });
 
-/** paper background that drifts very slowly so the frame is never dead still */
-const paperFile = (L: Look) => (L.wide ? "paper2w.png" : L.rich ? "paper2.png" : "paper.png");
-export const PaperBG: React.FC = () => {
-  const f = useCurrentFrame();
-  const L = useLook();
-  return (
-    <AbsoluteFill style={{ background: C.paper, overflow: "hidden" }}>
-      <Img src={staticFile(paperFile(L))} style={{ width: "100%", height: "100%", transform: `scale(1.06) translate(${Math.sin(f / 70) * 8}px, ${Math.cos(f / 85) * 8}px)` }} />
-    </AbsoluteFill>
-  );
-};
+/** Clean infographic canvas: warm off-white with a restrained green dot motif. */
+export const PaperBG: React.FC = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(circle at 94% 8%, rgba(32,161,118,0.12) 0 3px, transparent 3.5px) 0 0 / 24px 24px, #F5F5F3", overflow: "hidden" }}>
+    <AbsoluteFill style={{ borderLeft: "20px solid #20A176", opacity: 0.95, width: 20 }} />
+  </AbsoluteFill>
+);
 
-/** paper multiplied over everything; rich adds film grain, dust, hairline scratches, flicker and vignette */
-export const PaperOverlay: React.FC = () => {
-  const f = useCurrentFrame();
-  const L = useLook();
-  const { rich } = L;
-  const VW = L.wide ? 1920 : 1080, VH = L.wide ? 1080 : 1920;
-  const k = Math.floor(f / 2);
-  const dx = (random(`x${k}`) - 0.5) * 8, dy = (random(`y${k}`) - 0.5) * 8;
-  const specks = rich ? Array.from({ length: 7 }).map((_, i) => ({
-    x: random(`sx${k}-${i}`) * VW, y: random(`sy${k}-${i}`) * VH, r: 1.2 + random(`sr${k}-${i}`) * 3.2, o: 0.2 + random(`so${k}-${i}`) * 0.35,
-  })) : [];
-  const scratch = rich && random(`sc${k}`) < 0.3;
-  const hair = rich && random(`hr${Math.floor(f / 5)}`) < 0.12;
-  return (
-    <>
-      <AbsoluteFill style={{ mixBlendMode: "multiply", opacity: rich ? 0.62 : 0.6, pointerEvents: "none", overflow: "hidden" }}>
-        <Img src={staticFile(paperFile(L))} style={{ width: "100%", height: "100%", transform: `scale(1.03) translate(${dx}px, ${dy}px)` }} />
-      </AbsoluteFill>
-      {rich && (
-        <>
-          <AbsoluteFill style={{ mixBlendMode: "overlay", opacity: 0.32, pointerEvents: "none", overflow: "hidden" }}>
-            <Img src={staticFile(`grain${f % 6}.png`)} style={{ width: "100%", height: "100%", imageRendering: "auto" }} />
-          </AbsoluteFill>
-          <svg viewBox={`0 0 ${VW} ${VH}`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-            {specks.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#2A2420" opacity={s.o} />)}
-            {scratch && (() => {
-              const x = random(`scx${k}`) * VW, y = random(`scy${k}`) * (VH * 0.62);
-              return <line x1={x} y1={y} x2={x + (random(`scw${k}`) - 0.5) * 20} y2={y + 300 + random(`scl${k}`) * 600} stroke={random(`scc${k}`) < 0.5 ? "#2A2420" : "#FFFFFF"} strokeWidth={1.4} opacity={0.3} />;
-            })()}
-            {hair && (() => {
-              const h = Math.floor(f / 5), x = random(`hx${h}`) * (VW - 80), y = random(`hy${h}`) * (VH - 120);
-              return <path d={`M ${x} ${y} q 30 -40 70 -10 t 60 30`} fill="none" stroke="#2A2420" strokeWidth={1.6} opacity={0.35} />;
-            })()}
-          </svg>
-          <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 62%, rgba(40,25,10,0.12) 100%)", pointerEvents: "none" }} />
-          <AbsoluteFill style={{ background: "#000", opacity: 0.012 + 0.025 * random(`fl${k}`), pointerEvents: "none" }} />
-        </>
-      )}
-    </>
-  );
-};
+/** Keep the infographic crisp: no film grain, scratches, vignette or flicker. */
+export const PaperOverlay: React.FC = () => null;
 
 const DOT = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="7" height="7"><circle cx="3.5" cy="3.5" r="1.25" fill="#000" fill-opacity="0.16"/></svg>`);
 
@@ -166,88 +122,40 @@ export const Defs: React.FC = () => (
 );
 
 /** strip of masking tape */
-export const Tape: React.FC<{ x: number | string; y: number | string; rot: number; w?: number }> = ({ x, y, rot, w = 170 }) => {
-  const zig = "polygon(0% 8%, 3% 0%, 6% 10%, 9% 2%, 91% 0%, 94% 9%, 97% 1%, 100% 10%, 100% 92%, 97% 100%, 94% 90%, 91% 99%, 9% 100%, 6% 91%, 3% 100%, 0% 92%)";
-  return (
-    <div style={{ position: "absolute", left: x, top: y, width: w, height: 50, transform: `translate(-50%, -50%) rotate(${rot}deg)`, filter: "drop-shadow(1px 2px 1.5px rgba(0,0,0,0.25))", pointerEvents: "none" }}>
-      <div style={{ width: "100%", height: "100%", clipPath: zig, background: "linear-gradient(180deg, rgba(240,229,196,0.88), rgba(226,212,170,0.86))" }} />
-    </div>
-  );
-};
+/** Retained as a compatibility primitive; infographic layouts do not use masking tape. */
+export const Tape: React.FC<{ x: number | string; y: number | string; rot: number; w?: number }> = () => null;
 
-export const CutOut: React.FC<{ children: React.ReactNode; style?: React.CSSProperties; tape?: boolean }> = ({ children, style, tape }) => {
-  const { rich } = useLook();
-  return (
-    <div style={{ position: "relative", ...style }}>
-      <div style={{ filter: rich ? "url(#cutx)" : "url(#cut)", width: "100%", height: "100%" }}>{children}</div>
-      {rich && tape && (<><Tape x="10%" y="2%" rot={-38} /><Tape x="90%" y="3%" rot={36} /></>)}
-    </div>
-  );
-};
-
-/** engineering graph paper (rich look only) */
-export const Grid: React.FC = () => {
-  const { rich, wide } = useLook();
-  if (!rich || wide) return null;   // the wide layout draws one full-frame sheet instead (GridFull)
-  return (
-    <svg viewBox="0 0 1080 1920" style={{ position: "absolute", left: -60, top: -120, width: 1200, height: 2160, opacity: 0.55 }}>
-      <defs>
-        <pattern id="gmin" width={36} height={36} patternUnits="userSpaceOnUse"><path d="M 36 0 L 0 0 0 36" fill="none" stroke="#7FA6C6" strokeWidth={1} /></pattern>
-        <pattern id="gmaj" width={180} height={180} patternUnits="userSpaceOnUse"><rect width={180} height={180} fill="url(#gmin)" /><path d="M 180 0 L 0 0 0 180" fill="none" stroke="#5E8DB3" strokeWidth={2.2} /></pattern>
-      </defs>
-      <rect width={1080} height={1920} fill="url(#gmaj)" />
-    </svg>
-  );
-};
-
-/** full-frame graph paper for the wide (16:9) layout */
-export const GridFull: React.FC = () => (
-  <svg viewBox="0 0 1920 1080" style={{ position: "absolute", left: -40, top: -40, width: 2000, height: 1160, opacity: 0.55 }}>
-    <defs>
-      <pattern id="wgmin" width={36} height={36} patternUnits="userSpaceOnUse"><path d="M 36 0 L 0 0 0 36" fill="none" stroke="#7FA6C6" strokeWidth={1} /></pattern>
-      <pattern id="wgmaj" width={180} height={180} patternUnits="userSpaceOnUse"><rect width={180} height={180} fill="url(#wgmin)" /><path d="M 180 0 L 0 0 0 180" fill="none" stroke="#5E8DB3" strokeWidth={2.2} /></pattern>
-    </defs>
-    <rect width={1920} height={1080} fill="url(#wgmaj)" />
-  </svg>
+/** Clean rounded image/card treatment replacing paper cut-outs and tape. */
+export const CutOut: React.FC<{ children: React.ReactNode; style?: React.CSSProperties; tape?: boolean }> = ({ children, style }) => (
+  <div style={{ position: "relative", borderRadius: 22, overflow: "hidden", background: "#FFFFFF", border: "1px solid #E3E8E5", boxShadow: "0 8px 24px rgba(21,91,71,0.10)", ...style }}>
+    {children}
+  </div>
 );
 
-/** yellow highlighter swipe behind text, p = 0..1 */
-export const Hi: React.FC<{ p: number; children: React.ReactNode; color?: string }> = ({ p, children, color = C.yellow }) => (
-  <span style={{ position: "relative", display: "inline-block", padding: "0 0.1em" }}>
-    <span style={{ position: "absolute", left: 0, right: 0, top: "22%", bottom: "6%", background: color, transform: `scaleX(${p}) rotate(-1.2deg)`, transformOrigin: "left center", borderRadius: "0.08em 0.2em 0.1em 0.25em", opacity: 0.95 }} />
+/** engineering graph paper (rich look only) */
+export const Grid: React.FC = () => null;
+
+/** Graph-paper grids are intentionally disabled in the clean infographic theme. */
+export const GridFull: React.FC = () => null;
+
+/** Animated green highlight bar, p = 0..1. */
+export const Hi: React.FC<{ p: number; children: React.ReactNode; color?: string }> = ({ p, children, color = C.green }) => (
+  <span style={{ position: "relative", display: "inline-block", padding: "0 0.12em" }}>
+    <span style={{ position: "absolute", left: 0, right: 0, top: "18%", bottom: "4%", background: color, transform: `scaleX(${p})`, transformOrigin: "left center", borderRadius: "0.16em", opacity: 0.20 }} />
     <span style={{ position: "relative" }}>{children}</span>
   </span>
 );
 
-/** big condensed headline word that slams in at `at` */
+/** Clean infographic headline with a restrained scale-in. */
 export const Slam: React.FC<{ t: number; at: number; children: React.ReactNode; size?: number; color?: string; out?: number; style?: React.CSSProperties }> = ({ t, at, children, size = 160, color = C.ink, out, style }) => {
-  const p = pop(t, at, 12, 230);
-  const o = ramp(t, at, at + 0.06, Easing.linear) * (out ? 1 - ramp(t, out, out + 0.15) : 1);
+  const p = pop(t, at, 18, 150);
+  const o = ramp(t, at, at + 0.10, Easing.linear) * (out ? 1 - ramp(t, out, out + 0.15) : 1);
   return (
-    <div style={{ fontFamily: OSWALD, fontWeight: 700, fontSize: size, lineHeight: 1.02, color, textTransform: "uppercase", letterSpacing: "0.005em", transform: `scale(${1.45 - 0.45 * p})`, opacity: o, ...style }}>
+    <div style={{ fontFamily: OSWALD, fontWeight: 700, fontSize: size, lineHeight: 1.12, color, letterSpacing: "-0.025em", transform: `translateY(${(1-p)*18}px) scale(${0.96 + 0.04*p})`, opacity: o, ...style }}>
       {children}
     </div>
   );
 };
-
-/** paper label tag that pops in */
-export const Tag: React.FC<{ t: number; at: number; x: number; y: number; children: React.ReactNode; rot?: number; bg?: string; color?: string; size?: number; font?: string; out?: number }> = ({ t, at, x, y, children, rot = -2, bg = "#FFFFFF", color = C.ink, size = 54, font, out }) => {
-  const p = pop(t, at, 13, 200);
-  const o = (t >= at ? 1 : 0) * (out ? 1 - ramp(t, out, out + 0.15) : 1);
-  return (
-    <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%, -50%) scale(${p}) rotate(${rot}deg)`, opacity: o, filter: "url(#shadow)" }}>
-      <div style={{ background: bg, color, fontFamily: font ?? OSWALD, fontWeight: font ? 400 : 700, fontSize: size, padding: "0.16em 0.45em", whiteSpace: "nowrap", letterSpacing: font ? 0 : "0.03em", textTransform: font ? "none" : "uppercase" }}>
-        {children}
-      </div>
-    </div>
-  );
-};
-
-/** path that draws itself, p = 0..1 */
-export const Draw: React.FC<{ d: string; p: number; stroke?: string; w?: number; opacity?: number }> = ({ d, p, stroke = C.red, w = 10, opacity = 1 }) => (
-  <path d={d} pathLength={1} fill="none" stroke={stroke} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round"
-    strokeDasharray="1 1" strokeDashoffset={1 - p} opacity={p > 0.001 ? opacity : 0} />
-);
 
 /** hand-drawn loop (marker circle that overshoots) */
 export const loopPath = (cx: number, cy: number, rx: number, ry: number) => {
@@ -260,7 +168,7 @@ export const loopPath = (cx: number, cy: number, rx: number, ry: number) => {
 };
 
 /** arrow (curved shaft + head) from a to b */
-export const Arrow: React.FC<{ a: [number, number]; b: [number, number]; bend?: number; p: number; stroke?: string; w?: number }> = ({ a, b, bend = 80, p, stroke = C.red, w = 12 }) => {
+export const Arrow: React.FC<{ a: [number, number]; b: [number, number]; bend?: number; p: number; stroke?: string; w?: number }> = ({ a, b, bend = 80, p, stroke = C.green, w = 9 }) => {
   const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
   const cx = mx - (dy / L) * bend, cy = my + (dx / L) * bend;
   const ang = Math.atan2(b[1] - cy, b[0] - cx), h = 46;
